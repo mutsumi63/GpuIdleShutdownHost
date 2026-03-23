@@ -1,0 +1,8 @@
+bin/
+obj/
+data/
+publish/
+*.db
+*.db-shm
+*.db-wal
+.vs/
