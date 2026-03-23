@@ -52,10 +52,20 @@ app.Use(async (context, next) =>
         json.ErrorResponse);
 });
 
-app.MapGet("/", () => Results.Redirect(appConfig.Server.DashboardPath));
+app.MapGet("/", () => appConfig.Server.EnableUi
+    ? Results.Redirect(appConfig.Server.DashboardPath)
+    : Results.Json(new CommandResponse("ok", "GpuIdleShutdownHost is running."), json.CommandResponse));
 app.MapGet("/healthz", () => Results.Text("ok"));
-app.MapGet(appConfig.Server.DashboardPath, () => Results.Content(PageRenderer.RenderDashboardPage(appConfig), "text/html; charset=utf-8"));
-app.MapGet(appConfig.Server.LogPagePath, () => Results.Content(PageRenderer.RenderLogsPage(appConfig), "text/html; charset=utf-8"));
+app.MapGet(
+    appConfig.Server.DashboardPath,
+    () => appConfig.Server.EnableUi
+        ? Results.Content(PageRenderer.RenderDashboardPage(appConfig), "text/html; charset=utf-8")
+        : Results.NotFound());
+app.MapGet(
+    appConfig.Server.LogPagePath,
+    () => appConfig.Server.EnableUi
+        ? Results.Content(PageRenderer.RenderLogsPage(appConfig), "text/html; charset=utf-8")
+        : Results.NotFound());
 
 app.MapGet("/api/status", (MonitoringStateStore stateStore) => Results.Json(stateStore.GetStatusResponse(appConfig), json.StatusResponse));
 

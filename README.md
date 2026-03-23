@@ -31,6 +31,11 @@
 - `preIdleDelayMinutes`：前置等待时间，默认 `0`，这段时间内不累计真正的触发计时
 - `sustainMinutes`：前置等待结束后，仍持续低于阈值才执行动作
 
+UI 开关：
+
+- `server.enableUi`：默认 `true`
+- 设为 `false` 时，`/dashboard` 和 `/logs` 不展示，根路径 `/` 只返回简单运行状态
+
 `local` 动作配置示例：
 
 Windows 关机：
@@ -81,7 +86,7 @@ Linux 关机：
 ## 本地运行
 
 ```powershell
-dotnet run -- --config=E:\WorkSpaceAI\TachiyomiAIPort\GpuIdleShutdownHost\appsettings.json
+dotnet run -- --config=.\appsettings.json
 ```
 
 ## 发布

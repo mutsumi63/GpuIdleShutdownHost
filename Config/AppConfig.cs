@@ -15,6 +15,7 @@ public sealed class AppConfig
 public sealed class ServerConfig
 {
     public string ListenUrl { get; init; } = "http://0.0.0.0:5099";
+    public bool EnableUi { get; init; } = true;
     public string DashboardPath { get; init; } = "/dashboard";
     public string LogPagePath { get; init; } = "/logs";
 }
