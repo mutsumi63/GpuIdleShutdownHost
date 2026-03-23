@@ -6,3 +6,6 @@ publish/
 *.db-shm
 *.db-wal
 .vs/
+.config/
+*.csproj.user
+Properties/PublishProfiles/

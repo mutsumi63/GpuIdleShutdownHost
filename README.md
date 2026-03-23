@@ -31,6 +31,53 @@
 - `preIdleDelayMinutes`：前置等待时间，默认 `0`，这段时间内不累计真正的触发计时
 - `sustainMinutes`：前置等待结束后，仍持续低于阈值才执行动作
 
+`local` 动作配置示例：
+
+Windows 关机：
+
+```json
+{
+  "id": "local-shutdown",
+  "name": "Local shutdown",
+  "enabled": true,
+  "type": "local",
+  "local": {
+    "windowsCommand": "shutdown",
+    "windowsArguments": "/s /t 0",
+    "linuxCommand": "systemctl",
+    "linuxArguments": "poweroff",
+    "timeoutSeconds": 20
+  }
+}
+```
+
+Linux 关机：
+
+```json
+{
+  "id": "local-shutdown-linux",
+  "name": "Linux local shutdown",
+  "enabled": true,
+  "type": "local",
+  "local": {
+    "windowsCommand": "shutdown",
+    "windowsArguments": "/s /t 0",
+    "linuxCommand": "systemctl",
+    "linuxArguments": "poweroff",
+    "timeoutSeconds": 20
+  }
+}
+```
+
+如果目标 Linux 机器没有 `systemctl`，也可以改成：
+
+```json
+{
+  "linuxCommand": "shutdown",
+  "linuxArguments": "-h now"
+}
+```
+
 ## 本地运行
 
 ```powershell
