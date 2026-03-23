@@ -21,15 +21,9 @@ jobs:
           - os: windows-latest
             rid: win-x64
             artifact_name: gpu-idle-shutdown-win-x64
-          - os: windows-latest
-            rid: win-arm64
-            artifact_name: gpu-idle-shutdown-win-arm64
           - os: ubuntu-latest
             rid: linux-x64
             artifact_name: gpu-idle-shutdown-linux-x64
-          - os: ubuntu-latest
-            rid: linux-arm64
-            artifact_name: gpu-idle-shutdown-linux-arm64
 
     steps:
       - name: Checkout
